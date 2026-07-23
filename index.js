@@ -22,7 +22,7 @@ const client = new Client({
 
 const vouchCommand = new SlashCommandBuilder()
   .setName("vouch")
-  .setDescription("Vouch for Ash 💗")
+  .setDescription("Vouch for Rey 💗")
   .addStringOption((opt) =>
     opt.setName("message").setDescription("Your vouch message").setRequired(true)
   )
@@ -42,7 +42,7 @@ const vouchCommand = new SlashCommandBuilder()
 
 const restoreCommand = new SlashCommandBuilder()
   .setName("restore_vouches")
-  .setDescription("Restore all Ash vouches 💗");
+  .setDescription("Restore all Rey vouches 💗");
 
 async function registerCommands(clientId) {
   const rest = new REST({ version: "10" }).setToken(token);
@@ -52,7 +52,7 @@ async function registerCommands(clientId) {
 }
 
 client.once("ready", async (c) => {
-  console.log(`✅ Ash Vouches bot online as ${c.user.tag}`);
+  console.log(`✅ Rey Vouches bot online as ${c.user.tag}`);
   try {
     await registerCommands(c.user.id);
   } catch (err) {
@@ -73,14 +73,14 @@ client.on("interactionCreate", async (interaction) => {
 
     const embed = new EmbedBuilder()
       .setColor(0xff69b4)
-      .setTitle("Ash 💗")
-      .setDescription(`💗 Thanks for vouching for Ash!\n\n${starDisplay}`)
+      .setTitle("Rey 💗")
+      .setDescription(`💗 Thanks for vouching for Rey!\n\n${starDisplay}`)
       .addFields(
         { name: "💬 Vouch:", value: vouchMessage },
         { name: "👤 Vouched by:", value: `<@${user.id}>` },
         { name: "🕐 Vouched at:", value: now }
       )
-      .setFooter({ text: "Ash Vouch Bot 💗" })
+      .setFooter({ text: "Rey Vouch Bot 💗" })
       .setThumbnail(user.displayAvatarURL({ size: 256 }));
 
     await interaction.reply({ embeds: [embed] });
@@ -93,7 +93,7 @@ client.on("interactionCreate", async (interaction) => {
     }
   } else if (interaction.commandName === "restore_vouches") {
     await interaction.reply({
-      content: "Restoring all Ash vouches 💗...",
+      content: "Restoring all Rey vouches 💗...",
       ephemeral: true,
     });
   }
