@@ -1,4 +1,4 @@
-# Ash Vouches Bot 💗
+# Rey Vouches Bot 💗
 
 A Discord vouch bot that only you can use.
 
